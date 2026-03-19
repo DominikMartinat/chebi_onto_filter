@@ -1,0 +1,15 @@
+PREFIX oboInOwl: <http://www.geneontology.org/formats/oboInOwl#>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX owl: <http://www.w3.org/2002/07/owl#>
+PREFIX obo: <http://purl.obolibrary.org/obo/>
+PREFIX ebi: <http://rdf.ebi.ac.uk/dataset/>
+
+SELECT DISTINCT ?mol_id WHERE {
+  GRAPH ebi:chebi {
+    ?mol rdfs:subClassOf[ owl:someValuesFrom/rdfs:subClassOf* obo:$value ;
+                          rdf:type owl:Restriction ;
+                          owl:onProperty obo:$property ] ;
+         oboInOwl:id ?mol_id
+  }
+}

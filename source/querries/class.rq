@@ -1,0 +1,12 @@
+PREFIX chebi: <http://purl.obolibrary.org/obo/chebi/>
+PREFIX oboInOwl: <http://www.geneontology.org/formats/oboInOwl#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX obo: <http://purl.obolibrary.org/obo/>
+PREFIX ebi: <http://rdf.ebi.ac.uk/dataset/>
+
+SELECT DISTINCT ?mol_id WHERE {
+  GRAPH ebi:chebi {
+    ?mol rdfs:subClassOf+ obo:$class ;
+         oboInOwl:id ?mol_id ;
+  }
+}
